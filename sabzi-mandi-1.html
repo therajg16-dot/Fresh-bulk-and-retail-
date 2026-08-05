@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ताज़ी सब्जी मंडी | Fresh Sabzi Mandi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#16321f;
+    --leaf-deep:#1f3d2b;
+    --leaf:#2e5c3e;
+    --leaf-light:#e7efe3;
+    --paper:#f6f5ee;
+    --card:#ffffff;
+    --mustard:#d9a62e;
+    --mustard-deep:#b6841a;
+    --tomato:#c1442b;
+    --line:#d8d3c2;
+    --muted:#6b7568;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;}
+  .hi{font-family:'Noto Sans Devanagari','Inter',sans-serif;}
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  ::selection{background:var(--mustard);color:var(--ink);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--leaf-deep); color:#fff;
+    padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    border-bottom:3px solid var(--mustard);
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--mustard); display:flex;align-items:center;justify-content:center;
+    font-size:20px; flex-shrink:0;
+  }
+  .brand-name{font-weight:800; font-size:19px; line-height:1.1;}
+  .brand-sub{font-size:11px; color:#c9d9c8; letter-spacing:.04em;}
+  .topbar-actions{display:flex; align-items:center; gap:10px;}
+  .lang-toggle{
+    display:flex; background:rgba(255,255,255,.12); border-radius:999px; padding:3px; gap:2px;
+  }
+  .lang-toggle button{
+    border:none; background:transparent; color:#e7efe3; padding:6px 14px; border-radius:999px;
+    font-weight:700; font-size:13px; cursor:pointer; transition:.2s;
+  }
+  .lang-toggle button.active{background:var(--mustard); color:var(--ink);}
+  .cart-btn{
+    position:relative; background:var(--mustard); color:var(--ink); border:none; border-radius:999px;
+    padding:9px 16px; font-weight:700; font-size:13px; cursor:pointer; display:flex; gap:6px; align-items:center;
+  }
+  .cart-count{
+    background:var(--tomato); color:#fff; border-radius:999px; min-width:19px; height:19px;
+    font-size:11px; display:flex; align-items:center; justify-content:center; padding:0 4px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:52px 20px 40px; text-align:center; position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(217,166,46,.18), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(46,92,62,.15), transparent 45%),
+      var(--paper);
+  }
+  .eyebrow{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--leaf); background:var(--leaf-light); padding:6px 14px; border-radius:999px; margin-bottom:16px;
+  }
+  .hero h1{font-size:clamp(30px,5vw,52px); margin:0 0 12px; font-weight:900; color:var(--leaf-deep); line-height:1.1;}
+  .hero p{font-size:16px; color:var(--muted); max-width:560px; margin:0 auto 26px;}
+  .hero-badges{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:6px;}
+  .badge{
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px;
+    font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; box-shadow:0 2px 0 rgba(0,0,0,.03);
+  }
+  .badge b{color:var(--tomato); font-family:'Fraunces',serif; font-size:15px;}
+
+  /* ---------- rate board (signature element) ---------- */
+  .rateboard{
+    max-width:900px; margin:0 auto; background:var(--leaf-deep); border-radius:18px; padding:22px 24px;
+    color:#fff; display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;
+    box-shadow:0 12px 30px rgba(31,61,43,.25);
+  }
+  .rateboard::before{
+    content:"आज का भाव · TODAY'S RATE"; position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+    background:var(--tomato); color:#fff; font-size:11px; font-weight:800; letter-spacing:.08em;
+    padding:5px 14px; border-radius:999px;
+  }
+  .rateboard .col{padding:14px 10px; text-align:center; border-left:1px dashed rgba(255,255,255,.18);}
+  .rateboard .col:first-child{border-left:none;}
+  .rateboard .qty{font-size:12px; color:#b9ceb8; margin-bottom:6px; font-weight:600;}
+  .rateboard .off{font-family:'Fraunces',serif; font-size:22px; font-weight:800; color:var(--mustard);}
+
+  /* ---------- section ---------- */
+  .section{max-width:1180px; margin:0 auto; padding:38px 20px;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:20px; gap:12px; flex-wrap:wrap;}
+  .section-head h2{font-size:26px; color:var(--leaf-deep); margin:0;}
+  .section-head p{color:var(--muted); font-size:13px; margin:4px 0 0;}
+
+  /* ---------- product grid ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px;
+    display:flex; flex-direction:column; gap:10px; transition:.2s;
+  }
+  .card:hover{box-shadow:0 10px 24px rgba(22,50,31,.08); transform:translateY(-2px);}
+  .card-top{display:flex; align-items:center; gap:12px;}
+  .veg-icon{
+    width:52px;height:52px;border-radius:12px; background:var(--leaf-light); display:flex;align-items:center;justify-content:center;
+    font-size:26px; flex-shrink:0;
+  }
+  .veg-name-hi{font-weight:700; font-size:16px; color:var(--ink);}
+  .veg-name-en{font-size:12px; color:var(--muted);}
+  .price-now{margin-left:auto; text-align:right;}
+  .price-now .amt{font-family:'Fraunces',serif; font-weight:800; font-size:19px; color:var(--tomato);}
+  .price-now .strike{font-size:11px; color:var(--muted); text-decoration:line-through; display:block;}
+  .price-now .per{font-size:10px; color:var(--muted);}
+
+  .tier-row{display:flex; gap:4px; flex-wrap:wrap;}
+  .tier{
+    font-size:10px; padding:3px 7px; border-radius:6px; background:var(--leaf-light); color:var(--leaf-deep); font-weight:600;
+  }
+  .tier.active{background:var(--mustard); color:var(--ink);}
+
+  .qty-row{display:flex; align-items:center; gap:8px; margin-top:2px;}
+  .qty-row button{
+    width:30px;height:30px; border-radius:8px; border:1px solid var(--line); background:var(--paper);
+    font-size:16px; cursor:pointer; font-weight:700; color:var(--leaf-deep);
+  }
+  .qty-row input{
+    width:64px; text-align:center; padding:6px 4px; border-radius:8px; border:1px solid var(--line);
+    font-size:14px; font-weight:600;
+  }
+  .qty-row .unit{font-size:12px; color:var(--muted);}
+  .add-btn{
+    margin-top:4px; background:var(--leaf-deep); color:#fff; border:none; border-radius:10px; padding:10px;
+    font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .add-btn:active{transform:scale(.98);}
+
+  /* ---------- contact / voice section ---------- */
+  .contact-wrap{
+    background:var(--leaf-deep); border-radius:20px; padding:34px 26px; color:#fff;
+    display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:center;
+  }
+  .contact-wrap h2{color:#fff; margin:0 0 8px; font-size:24px;}
+  .contact-wrap p{color:#c9d9c8; font-size:14px; margin:0 0 18px; line-height:1.6;}
+  .contact-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .call-btn, .voice-btn{
+    border:none; border-radius:12px; padding:13px 18px; font-weight:700; font-size:14px; cursor:pointer;
+    display:flex; align-items:center; gap:8px;
+  }
+  .call-btn{background:var(--mustard); color:var(--ink);}
+  .voice-btn{background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3);}
+  .voice-panel{
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); border-radius:14px; padding:16px;
+  }
+  .rec-row{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+  .rec-dot{width:10px;height:10px;border-radius:50%;background:#e64c3c; animation:pulse 1.2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .voice-panel audio{width:100%; margin-top:8px;}
+  .voice-note{font-size:11px; color:#b9ceb8; margin-top:8px; line-height:1.5;}
+  .phone-edit{display:flex; gap:6px; margin-top:14px; align-items:center;}
+  .phone-edit input{
+    flex:1; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08);
+    color:#fff; font-size:13px;
+  }
+  .phone-edit input::placeholder{color:#9db29b;}
+  .phone-edit button{
+    background:var(--mustard); color:var(--ink); border:none; border-radius:8px; padding:8px 12px; font-weight:700; font-size:12px; cursor:pointer;
+  }
+  .phone-note{font-size:11px; color:#9db29b; margin-top:6px;}
+
+  /* ---------- cart drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(22,50,31,.45); z-index:98; display:none;
+  }
+  .overlay.open{display:block;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:100%; max-width:400px; background:#fff; z-index:99;
+    transform:translateX(100%); transition:.3s ease; display:flex; flex-direction:column; box-shadow:-8px 0 30px rgba(0,0,0,.15);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{padding:18px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .drawer-head h3{margin:0; font-size:18px; color:var(--leaf-deep);}
+  .drawer-head button{background:none; border:none; font-size:22px; cursor:pointer; color:var(--muted);}
+  .drawer-body{flex:1; overflow-y:auto; padding:14px 20px;}
+  .cart-item{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); gap:10px;}
+  .cart-item-name{font-weight:600; font-size:14px;}
+  .cart-item-sub{font-size:11px; color:var(--muted);}
+  .cart-item-price{font-weight:700; color:var(--tomato); font-size:14px; white-space:nowrap;}
+  .cart-item button{background:none; border:none; color:var(--muted); cursor:pointer; font-size:16px; margin-left:8px;}
+  .empty-cart{text-align:center; color:var(--muted); font-size:13px; padding:40px 10px;}
+  .drawer-foot{padding:16px 20px; border-top:1px solid var(--line);}
+  .total-row{display:flex; justify-content:space-between; font-size:15px; font-weight:700; margin-bottom:12px;}
+  .total-row .amt{color:var(--tomato); font-family:'Fraunces',serif; font-size:20px;}
+  .checkout-btn{
+    width:100%; background:var(--leaf-deep); color:#fff; border:none; border-radius:12px; padding:13px;
+    font-weight:700; font-size:14px; cursor:pointer; margin-bottom:8px;
+  }
+  .checkout-btn.secondary{background:var(--mustard); color:var(--ink);}
+
+  footer{text-align:center; padding:26px 20px 40px; color:var(--muted); font-size:12px;}
+  footer button{background:none; border:none; color:var(--muted); text-decoration:underline; font-size:12px; cursor:pointer; margin-left:6px;}
+
+  /* ---------- location capture ---------- */
+  .loc-box{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-top:18px;
+  }
+  .loc-box h3{margin:0 0 4px; font-size:16px; color:var(--leaf-deep);}
+  .loc-box p{margin:0 0 14px; font-size:13px; color:var(--muted);}
+  .loc-status{
+    display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; margin-bottom:12px; padding:10px 12px;
+    border-radius:10px; background:var(--leaf-light); color:var(--leaf-deep);
+  }
+  .loc-status.pending{background:#fbeecb; color:var(--mustard-deep);}
+  .loc-status.error{background:#f8dcd5; color:var(--tomato);}
+  .loc-btn{
+    background:var(--leaf-deep); color:#fff; border:none; border-radius:10px; padding:11px 16px;
+    font-weight:700; font-size:13px; cursor:pointer; display:inline-flex; gap:8px; align-items:center;
+  }
+  .addr-input{
+    width:100%; margin-top:12px; padding:10px 12px; border:1px solid var(--line); border-radius:10px;
+    font-size:13px; font-family:inherit; resize:vertical; min-height:56px;
+  }
+  .map-frame{
+    width:100%; height:220px; border:1px solid var(--line); border-radius:12px; margin-top:12px; display:none;
+  }
+  .leaflet-pin-map{
+    width:100%; height:260px; border:1px solid var(--line); border-radius:12px; margin-top:12px;
+  }
+  .search-row{display:flex; gap:8px; margin-top:12px;}
+  .search-row input{
+    flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:13px;
+  }
+  .search-row button{
+    background:var(--leaf); color:#fff; border:none; border-radius:10px; padding:0 16px; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .pin-hint{font-size:11.5px; color:var(--muted); margin-top:8px;}
+  .track-map{width:100%; height:240px; border:1px solid var(--line); border-radius:12px; margin-top:12px;}
+  .eta-box{
+    display:flex; align-items:center; gap:10px; background:var(--leaf-light); border-radius:10px; padding:10px 12px; margin-top:12px;
+  }
+  .eta-box .em{font-size:22px;}
+  .eta-box b{color:var(--leaf-deep); font-family:'Fraunces',serif;}
+
+  /* ---------- delivery partner mode ---------- */
+  .dp-box{
+    background:var(--card); border:1px dashed var(--tomato); border-radius:16px; padding:20px; margin-top:18px;
+  }
+  .dp-box h3{margin:0 0 4px; font-size:16px; color:var(--tomato);}
+  .dp-box p{margin:0 0 12px; font-size:13px; color:var(--muted);}
+  .dp-row{display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;}
+  .dp-row input{flex:1; min-width:160px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:13px;}
+  .dp-row button{
+    background:var(--tomato); color:#fff; border:none; border-radius:10px; padding:10px 16px; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .dp-row button.stop{background:var(--muted);}
+  .dp-live-tag{
+    display:none; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--tomato); margin-top:4px;
+  }
+
+  /* ---------- order tracking ---------- */
+  .track-box{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px;}
+  .track-form{display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;}
+  .track-form input{
+    flex:1; min-width:180px; padding:11px 14px; border:1px solid var(--line); border-radius:10px; font-size:14px;
+  }
+  .track-form button{
+    background:var(--tomato); color:#fff; border:none; border-radius:10px; padding:11px 18px; font-weight:700; cursor:pointer;
+  }
+  .stepper{display:flex; justify-content:space-between; position:relative; margin:26px 0 10px;}
+  .stepper::before{
+    content:""; position:absolute; top:14px; left:0; right:0; height:3px; background:var(--line); z-index:0;
+  }
+  .step{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:6px; flex:1;}
+  .step-dot{
+    width:30px;height:30px; border-radius:50%; background:var(--card); border:3px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--muted);
+  }
+  .step.done .step-dot{background:var(--leaf); border-color:var(--leaf); color:#fff;}
+  .step.current .step-dot{background:var(--mustard); border-color:var(--mustard-deep); color:var(--ink); animation:pulse 1.4s infinite;}
+  .step-label{font-size:10.5px; text-align:center; color:var(--muted); font-weight:600; max-width:70px;}
+  .step.done .step-label, .step.current .step-label{color:var(--ink);}
+  .track-meta{font-size:12px; color:var(--muted); text-align:center; margin-top:14px;}
+  .track-notfound{text-align:center; padding:20px; color:var(--muted); font-size:13px;}
+
+  /* ---------- admin panel ---------- */
+  .admin-toggle{
+    background:none; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:11px;
+    color:var(--muted); cursor:pointer; margin-top:10px;
+  }
+  .admin-panel{display:none; max-width:1180px; margin:0 auto; padding:0 20px 50px;}
+  .admin-panel.open{display:block;}
+  .order-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px;
+    display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .order-card .oid{font-weight:800; font-family:'Fraunces',serif; color:var(--leaf-deep);}
+  .order-card .osub{font-size:12px; color:var(--muted); margin-top:2px;}
+  .status-select{
+    padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-weight:600;
+  }
+  .maplink{font-size:12px; color:var(--tomato); text-decoration:underline; margin-left:10px;}
+
+  .price-edit-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px;
+  }
+  .price-edit-top{display:flex; align-items:center; gap:10px;}
+  .price-edit-row{display:flex; gap:8px; align-items:center;}
+  .price-edit-row input{
+    width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; font-weight:700;
+  }
+  .price-edit-row button{
+    background:var(--leaf-deep); color:#fff; border:none; border-radius:8px; padding:9px 14px; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;
+  }
+  .price-saved-tag{font-size:10px; color:var(--leaf); font-weight:700; display:none;}
+
+  .add-product-box{
+    background:var(--card); border:1px dashed var(--leaf); border-radius:14px; padding:16px;
+  }
+  .add-product-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .add-product-row input{
+    padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:13px;
+  }
+  #newVegIcon{width:52px; text-align:center; font-size:18px;}
+  #newVegHi, #newVegEn{flex:1; min-width:140px;}
+  #newVegPrice{width:110px;}
+  .add-product-row button{
+    background:var(--tomato); color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .del-btn{
+    background:none; border:none; color:var(--tomato); font-size:11px; font-weight:700; cursor:pointer; text-decoration:underline;
+  }
+
+  @media(max-width:760px){
+    .contact-wrap{grid-template-columns:1fr;}
+    .rateboard{grid-template-columns:repeat(2,1fr); row-gap:14px;}
+    .rateboard .col:nth-child(3){border-left:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">🥬</div>
+    <div>
+      <div class="brand-name hi" data-hi="ताज़ी सब्जी मंडी" data-en="Fresh Sabzi Mandi">ताज़ी सब्जी मंडी</div>
+      <div class="brand-sub" data-hi="खेत से सीधे आपके घर" data-en="Farm to your doorstep">खेत से सीधे आपके घर</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <div class="lang-toggle">
+      <button id="btn-hi" class="active" onclick="setLang('hi')">हिंदी</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 <span data-hi="कार्ट" data-en="Cart">कार्ट</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</div>
+
+<div class="hero">
+  <span class="eyebrow hi" data-hi="रिटेल से लेकर होलसेल तक" data-en="Retail to wholesale, one place">रिटेल से लेकर होलसेल तक</span>
+  <h1 class="hi" data-hi="ताज़ी सब्जी, सीधे मंडी भाव पर" data-en="Fresh vegetables, straight at mandi rates">ताज़ी सब्जी, सीधे मंडी भाव पर</h1>
+  <p class="hi" data-hi="1 किलो से लेकर बोरी भर तक — जितना ज़्यादा मंगाएँ, उतना कम भाव। कॉल करें, वॉइस मैसेज भेजें, या ऑनलाइन ऑर्डर करें।" data-en="From 1 kg to full sacks — order more, pay less per kg. Call, send a voice message, or order online.">1 किलो से लेकर बोरी भर तक — जितना ज़्यादा मंगाएँ, उतना कम भाव। कॉल करें, वॉइस मैसेज भेजें, या ऑनलाइन ऑर्डर करें।</p>
+
+  <div class="rateboard">
+    <div class="col">
+      <div class="qty">0.5–4 <span data-hi="किलो" data-en="kg">किलो</span></div>
+      <div class="off" data-hi="रिटेल भाव" data-en="Retail rate">रिटेल भाव</div>
+    </div>
+    <div class="col">
+      <div class="qty">5–9 <span data-hi="किलो" data-en="kg">किलो</span></div>
+      <div class="off">8% <span data-hi="कम" data-en="off">कम</span></div>
+    </div>
+    <div class="col">
+      <div class="qty">10–24 <span data-hi="किलो" data-en="kg">किलो</span></div>
+      <div class="off">15% <span data-hi="कम" data-en="off">कम</span></div>
+    </div>
+    <div class="col">
+      <div class="qty">25+ <span data-hi="किलो · होलसेल" data-en="kg · wholesale">किलो · होलसेल</span></div>
+      <div class="off">25% <span data-hi="कम" data-en="off">कम</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head">
+    <div>
+      <h2 class="hi" data-hi="आज की ताज़ी सब्जियाँ" data-en="Today's fresh vegetables">आज की ताज़ी सब्जियाँ</h2>
+      <p class="hi" data-hi="मात्रा बदलें और भाव खुद-ब-खुद कम होते देखें" data-en="Change the quantity and watch the price drop automatically">मात्रा बदलें और भाव खुद-ब-खुद कम होते देखें</p>
+    </div>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</div>
+
+<div class="section">
+  <div class="contact-wrap">
+    <div>
+      <h2 class="hi" data-hi="कुछ मंगाना है? सीधे बात करें" data-en="Need something? Talk to us directly">कुछ मंगाना है? सीधे बात करें</h2>
+      <p class="hi" data-hi="वेबसाइट पर ऑर्डर नहीं करना चाहते? कोई बात नहीं — कॉल करें या वॉइस मैसेज रिकॉर्ड करके भेज दें, हम आपका ऑर्डर सुनकर तैयार कर देंगे।" data-en="Don't want to order on the site? No problem — call us or record a voice message, we'll prepare your order by listening to it.">वेबसाइट पर ऑर्डर नहीं करना चाहते? कोई बात नहीं — कॉल करें या वॉइस मैसेज रिकॉर्ड करके भेज दें, हम आपका ऑर्डर सुनकर तैयार कर देंगे।</p>
+      <div class="contact-actions">
+        <button class="call-btn" onclick="callNow()">📞 <span data-hi="अभी कॉल करें" data-en="Call now">अभी कॉल करें</span></button>
+        <button class="voice-btn" onclick="toggleVoicePanel()">🎙️ <span data-hi="वॉइस मैसेज भेजें" data-en="Send voice message">वॉइस मैसेज भेजें</span></button>
+      </div>
+      <div class="phone-edit">
+        <input id="phoneInput" type="text" placeholder="दुकान का WhatsApp नंबर (91XXXXXXXXXX)" />
+        <button onclick="savePhone()" data-hi="सेव करें" data-en="Save">सेव करें</button>
+      </div>
+      <div class="phone-note hi" data-hi="दुकानदार यहाँ अपना नंबर सेव करें — ग्राहक इसी नंबर पर कॉल/वॉइस मैसेज भेजेंगे।" data-en="Shop owner: save your number here — customers will call or send voice messages to this number.">दुकानदार यहाँ अपना नंबर सेव करें — ग्राहक इसी नंबर पर कॉल/वॉइस मैसेज भेजेंगे।</div>
+    </div>
+    <div class="voice-panel" id="voicePanel" style="display:none;">
+      <div class="rec-row">
+        <button id="recBtn" class="call-btn" onclick="toggleRecording()" style="padding:9px 14px;">⏺ <span data-hi="रिकॉर्ड शुरू करें" data-en="Start recording">रिकॉर्ड शुरू करें</span></button>
+        <span id="recIndicator" style="display:none;"><span class="rec-dot"></span></span>
+      </div>
+      <audio id="recPlayback" controls style="display:none;"></audio>
+      <button id="sendVoiceBtn" class="call-btn" style="display:none; margin-top:10px;" onclick="sendVoiceOrder()">
+        📲 <span data-hi="WhatsApp पर भेजें" data-en="Send on WhatsApp">WhatsApp पर भेजें</span>
+      </button>
+      <div class="voice-note hi" data-hi="रिकॉर्ड करने के बाद WhatsApp खुलेगा — वहाँ यही रिकॉर्डिंग फाइल अटैच करके भेज दें।" data-en="After recording, WhatsApp will open — attach this same recording there and send it.">रिकॉर्ड करने के बाद WhatsApp खुलेगा — वहाँ यही रिकॉर्डिंग फाइल अटैच करके भेज दें।</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="max-width:760px;">
+  <div class="loc-box">
+    <h3 class="hi" data-hi="📍 डिलीवरी लोकेशन" data-en="📍 Delivery location">📍 डिलीवरी लोकेशन</h3>
+    <p class="hi" data-hi="ऑर्डर करने से पहले अपनी सही लोकेशन शेयर करें ताकि सब्जी आपके दरवाज़े तक पहुँचे।" data-en="Share your exact location before ordering so the vegetables reach your doorstep.">ऑर्डर करने से पहले अपनी सही लोकेशन शेयर करें ताकि सब्जी आपके दरवाज़े तक पहुँचे।</p>
+    <div class="loc-status" id="locStatus">
+      <span data-hi="अभी तक लोकेशन शेयर नहीं की गई" data-en="Location not shared yet">अभी तक लोकेशन शेयर नहीं की गई</span>
+    </div>
+    <button class="loc-btn" onclick="captureLocation()">📍 <span data-hi="GPS से मेरी लोकेशन लाएं" data-en="Use my GPS location">GPS से मेरी लोकेशन लाएं</span></button>
+    <div class="search-row">
+      <input type="text" id="addrSearch" class="hi" placeholder="इलाका / गली / शहर खोजें (जैसे: करोल बाग, दिल्ली)" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchAddress();}">
+      <button onclick="searchAddress()"><span data-hi="खोजें" data-en="Search">खोजें</span></button>
+    </div>
+    <textarea class="addr-input hi" id="addrText" placeholder="मकान नंबर, गली, लैंडमार्क (जैसे: घर नं 12, मंदिर वाली गली)" data-ph-hi="मकान नंबर, गली, लैंडमार्क (जैसे: घर नं 12, मंदिर वाली गली)" data-ph-en="House no., street, landmark (e.g. House 12, near temple lane)"></textarea>
+    <iframe class="map-frame" id="mapFrame"></iframe>
+    <p class="pin-hint hi" data-hi="अगर GPS और खोज दोनों काम न करें, तो ऊपर वाले बॉक्स में अपना पूरा पता (घर नं, गली, इलाका, शहर) लिख दें — इतना काफी है डिलीवरी के लिए।" data-en="If both GPS and search fail, just type your full address (house no., street, area, city) in the box above — that's enough for delivery.">अगर GPS और खोज दोनों काम न करें, तो ऊपर वाले बॉक्स में अपना पूरा पता (घर नं, गली, इलाका, शहर) लिख दें — इतना काफी है डिलीवरी के लिए।</p>
+  </div>
+</div>
+
+<div class="section" style="max-width:760px;">
+  <div class="section-head">
+    <div>
+      <h2 class="hi" data-hi="अपना ऑर्डर ट्रैक करें" data-en="Track your order">अपना ऑर्डर ट्रैक करें</h2>
+      <p class="hi" data-hi="ऑर्डर आईडी डालें और देखें आपकी डिलीवरी कहाँ तक पहुँची है" data-en="Enter your order ID to see where your delivery has reached">ऑर्डर आईडी डालें और देखें आपकी डिलीवरी कहाँ तक पहुँची है</p>
+    </div>
+  </div>
+  <div class="track-box">
+    <div class="track-form">
+      <input type="text" id="trackInput" placeholder="ऑर्डर आईडी डालें, जैसे SM1A2B3C" class="hi">
+      <button onclick="trackOrder()"><span data-hi="ट्रैक करें" data-en="Track">ट्रैक करें</span></button>
+    </div>
+    <div id="trackResult"></div>
+  </div>
+</div>
+
+<div class="section" style="max-width:760px;">
+  <div class="dp-box">
+    <h3 class="hi" data-hi="🚴 डिलीवरी पार्टनर मोड" data-en="🚴 Delivery partner mode">🚴 डिलीवरी पार्टनर मोड</h3>
+    <p class="hi" data-hi="सब्जी लेकर निकलने वाला व्यक्ति यह फोन पर खोले — इससे ग्राहक को लाइव लोकेशन दिखती रहेगी, बिल्कुल Blinkit की तरह।" data-en="Whoever is carrying the delivery should open this on their phone — the customer will see a live-moving location, just like Blinkit.">सब्जी लेकर निकलने वाला व्यक्ति यह फोन पर खोले — इससे ग्राहक को लाइव लोकेशन दिखती रहेगी, बिल्कुल Blinkit की तरह।</p>
+    <div class="dp-row">
+      <input type="text" id="dpOrderId" placeholder="ऑर्डर आईडी डालें, जैसे SM1A2B3C">
+      <button id="dpStartBtn" onclick="toggleLiveSharing()"><span data-hi="लाइव लोकेशन शुरू करें" data-en="Start live location">लाइव लोकेशन शुरू करें</span></button>
+    </div>
+    <div class="dp-live-tag" id="dpLiveTag"><span class="rec-dot"></span> <span data-hi="लाइव शेयर हो रहा है..." data-en="Sharing live...">लाइव शेयर हो रहा है...</span></div>
+  </div>
+</div>
+
+<div style="text-align:center;">
+  <button class="admin-toggle" onclick="toggleAdmin()">
+    <span data-hi="🔒 दुकानदार पैनल" data-en="🔒 Shop owner panel">🔒 दुकानदार पैनल</span>
+  </button>
+</div>
+
+<div class="admin-panel" id="adminPanel">
+  <div class="section-head">
+    <div>
+      <h2 class="hi" data-hi="➕ नई सब्जी जोड़ें" data-en="➕ Add new vegetable">➕ नई सब्जी जोड़ें</h2>
+      <p class="hi" data-hi="कोई भी नई सब्जी, फल या आइटम जोड़ें — तुरंत दुकान की लिस्ट में दिखने लगेगा" data-en="Add any new vegetable, fruit, or item — it will appear on the shop list instantly">कोई भी नई सब्जी, फल या आइटम जोड़ें — तुरंत दुकान की लिस्ट में दिखने लगेगा</p>
+    </div>
+  </div>
+  <div class="add-product-box">
+    <div class="add-product-row">
+      <input id="newVegIcon" type="text" maxlength="2" placeholder="🍎" value="🥗">
+      <input id="newVegHi" type="text" placeholder="नाम (हिंदी में) — जैसे शकरकंद">
+      <input id="newVegEn" type="text" placeholder="Name (English) — e.g. Sweet Potato">
+      <input id="newVegPrice" type="number" min="1" placeholder="भाव ₹/किलो">
+      <button onclick="addProduct()"><span data-hi="जोड़ें" data-en="Add">जोड़ें</span></button>
+    </div>
+  </div>
+
+  <div class="section-head" style="margin-top:28px;">
+    <div>
+      <h2 class="hi" data-hi="💰 सब्जी के भाव बदलें" data-en="💰 Change vegetable rates">💰 सब्जी के भाव बदलें</h2>
+      <p class="hi" data-hi="यहाँ भाव बदलते ही पूरी वेबसाइट पर नया भाव तुरंत दिख जाएगा (बल्क डिस्काउंट अपने आप उसी नए भाव पर लगेगा)" data-en="Update a rate here and the whole site shows the new price instantly (bulk discounts apply automatically on the new rate)">यहाँ भाव बदलते ही पूरी वेबसाइट पर नया भाव तुरंत दिख जाएगा (बल्क डिस्काउंट अपने आप उसी नए भाव पर लगेगा)</p>
+    </div>
+
+  </div>
+  <div id="priceEditGrid" class="grid" style="margin-bottom:36px;"></div>
+
+  <div class="section-head">
+    <div>
+      <h2 class="hi" data-hi="सभी ऑर्डर (दुकानदार व्यू)" data-en="All orders (owner view)">सभी ऑर्डर (दुकानदार व्यू)</h2>
+      <p class="hi" data-hi="हर ऑर्डर की स्थिति अपडेट करें — ग्राहक को तुरंत दिख जाएगी" data-en="Update each order's status — the customer sees it instantly">हर ऑर्डर की स्थिति अपडेट करें — ग्राहक को तुरंत दिख जाएगी</p>
+    </div>
+    <button class="loc-btn" onclick="loadAdminOrders()" style="padding:8px 14px; font-size:12px;"><span data-hi="🔄 रिफ्रेश करें" data-en="🔄 Refresh">🔄 रिफ्रेश करें</span></button>
+  </div>
+  <div id="adminOrders"></div>
+</div>
+
+<footer class="hi" data-hi="ताज़ी सब्जी मंडी — यह एक डेमो वेबसाइट है। असली ऑर्डर के लिए दुकान का नंबर सेव करें।" data-en="Fresh Sabzi Mandi — this is a demo website. Save the shop's number to receive real orders.">ताज़ी सब्जी मंडी — यह एक डेमो वेबसाइट है। असली ऑर्डर के लिए दुकान का नंबर सेव करें।</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 class="hi" data-hi="आपका कार्ट" data-en="Your cart">आपका कार्ट</h3>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row">
+      <span data-hi="कुल राशि" data-en="Total amount">कुल राशि</span>
+      <span class="amt" id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="orderOnWhatsApp()">
+      ✅ <span data-hi="WhatsApp पर ऑर्डर भेजें" data-en="Send order on WhatsApp">WhatsApp पर ऑर्डर भेजें</span>
+    </button>
+    <button class="checkout-btn secondary" onclick="callNow()">
+      📞 <span data-hi="कॉल करके ऑर्डर करें" data-en="Order by calling">कॉल करके ऑर्डर करें</span>
+    </button>
+  </div>
+</div>
+
+<script>
+const baseProducts = [
+  {id:'aloo', hi:'आलू', en:'Potato', icon:'🥔', price:25},
+  {id:'pyaz', hi:'प्याज़', en:'Onion', icon:'🧅', price:30},
+  {id:'tamatar', hi:'टमाटर', en:'Tomato', icon:'🍅', price:35},
+  {id:'gobhi', hi:'फूलगोभी', en:'Cauliflower', icon:'🥦', price:40},
+  {id:'bhindi', hi:'भिंडी', en:'Okra', icon:'🫛', price:45},
+  {id:'baingan', hi:'बैंगन', en:'Brinjal', icon:'🍆', price:35},
+  {id:'gajar', hi:'गाजर', en:'Carrot', icon:'🥕', price:40},
+  {id:'palak', hi:'पालक', en:'Spinach', icon:'🥬', price:30},
+  {id:'shimla', hi:'शिमला मिर्च', en:'Capsicum', icon:'🫑', price:60},
+  {id:'matar', hi:'मटर', en:'Green Peas', icon:'🟢', price:70},
+  {id:'lauki', hi:'लौकी', en:'Bottle Gourd', icon:'🥒', price:30},
+  {id:'adrak', hi:'अदरक', en:'Ginger', icon:'🫚', price:120},
+];
+let customProducts = []; // items the shop owner adds
+let deletedIds = [];     // ids the shop owner removed (base or custom)
+let products = [];       // final list actually shown — rebuilt by rebuildProducts()
+
+function rebuildProducts(){
+  products = [...baseProducts, ...customProducts].filter(p => !deletedIds.includes(p.id));
+}
+
+let lang = 'hi';
+let cart = {}; // id -> {qty, product}
+const DEFAULT_PHONE = '919628220807';
+let ownerPhone = DEFAULT_PHONE;
+let mediaRecorder, audioChunks = [], audioBlob = null;
+let customerLocation = null; // {lat, lng}
+
+const STATUS_STEPS = [
+  {key:'placed', hi:'ऑर्डर मिला', en:'Order placed'},
+  {key:'confirmed', hi:'कन्फर्म हुआ', en:'Confirmed'},
+  {key:'packed', hi:'पैक हो गया', en:'Packed'},
+  {key:'out_for_delivery', hi:'डिलीवरी के लिए निकला', en:'Out for delivery'},
+  {key:'delivered', hi:'डिलीवर हो गया', en:'Delivered'}
+];
+
+function unitPrice(base, qty){
+  if(qty >= 25) return base*0.75;
+  if(qty >= 10) return base*0.85;
+  if(qty >= 5) return base*0.92;
+  return base;
+}
+function tierLabel(qty){
+  if(qty >= 25) return 3;
+  if(qty >= 10) return 2;
+  if(qty >= 5) return 1;
+  return 0;
+}
+function fmt(n){ return '₹' + n.toLocaleString('en-IN', {maximumFractionDigits:0}); }
+
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = products.map(p => {
+    const q = 1;
+    const up = unitPrice(p.price, q);
+    return `
+    <div class="card" data-id="${p.id}">
+      <div class="card-top">
+        <div class="veg-icon">${p.icon}</div>
+        <div>
+          <div class="veg-name-hi">${lang==='hi' ? p.hi : p.en}</div>
+          <div class="veg-name-en">${lang==='hi' ? p.en : p.hi}</div>
+        </div>
+        <div class="price-now">
+          <span class="strike price-strike" style="display:none;">${fmt(p.price)}</span>
+          <span class="amt price-amt">${fmt(p.price)}</span>
+          <span class="per hi" data-hi="/किलो" data-en="/kg">/किलो</span>
+        </div>
+      </div>
+      <div class="tier-row">
+        <span class="tier t0 active">0.5-4kg</span>
+        <span class="tier t1">5-9kg -8%</span>
+        <span class="tier t2">10-24kg -15%</span>
+        <span class="tier t3">25kg+ -25%</span>
+      </div>
+      <div class="qty-row">
+        <button onclick="stepQty('${p.id}', -0.5)">−</button>
+        <input type="number" step="0.5" min="0.5" value="1" class="qty-input" onchange="onQtyChange('${p.id}', this.value)">
+        <span class="unit hi" data-hi="किलो" data-en="kg">किलो</span>
+        <button onclick="stepQty('${p.id}', 0.5)">+</button>
+      </div>
+      <button class="add-btn" onclick="addToCart('${p.id}')">
+        <span data-hi="कार्ट में डालें" data-en="Add to cart">कार्ट में डालें</span>
+      </button>
+    </div>`;
+  }).join('');
+  applyLangToDom();
+}
+
+function getCardQty(id){
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  return parseFloat(card.querySelector('.qty-input').value) || 1;
+}
+
+function stepQty(id, delta){
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  const input = card.querySelector('.qty-input');
+  let val = parseFloat(input.value) || 1;
+  val = Math.max(0.5, +(val + delta).toFixed(1));
+  input.value = val;
+  onQtyChange(id, val);
+}
+
+function onQtyChange(id, val){
+  const qty = Math.max(0.5, parseFloat(val) || 1);
+  const p = products.find(x => x.id === id);
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  const up = unitPrice(p.price, qty);
+  card.querySelector('.price-amt').textContent = fmt(Math.round(up * qty));
+  const strike = card.querySelector('.price-strike');
+  if(up < p.price){
+    strike.style.display = 'inline';
+    strike.textContent = fmt(Math.round(p.price * qty));
+  } else {
+    strike.style.display = 'none';
+  }
+  const tiers = card.querySelectorAll('.tier');
+  tiers.forEach((t,i) => t.classList.toggle('active', i === tierLabel(qty)));
+}
+
+function addToCart(id){
+  const qty = getCardQty(id);
+  const p = products.find(x => x.id === id);
+  cart[id] = { qty, product: p };
+  renderCart();
+  openCart();
+}
+
+function renderCart(){
+  const body = document.getElementById('cartBody');
+  const ids = Object.keys(cart);
+  let total = 0;
+  if(ids.length === 0){
+    body.innerHTML = `<div class="empty-cart hi" data-hi="कार्ट खाली है" data-en="Your cart is empty">कार्ट खाली है</div>`;
+  } else {
+    body.innerHTML = ids.map(id => {
+      const {qty, product} = cart[id];
+      const up = unitPrice(product.price, qty);
+      const lineTotal = Math.round(up * qty);
+      total += lineTotal;
+      return `
+      <div class="cart-item">
+        <div>
+          <div class="cart-item-name">${product.icon} ${lang==='hi' ? product.hi : product.en}</div>
+          <div class="cart-item-sub">${qty} kg × ${fmt(Math.round(up))}</div>
+        </div>
+        <div style="display:flex; align-items:center;">
+          <div class="cart-item-price">${fmt(lineTotal)}</div>
+          <button onclick="removeFromCart('${id}')">✕</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('cartTotal').textContent = fmt(total);
+  document.getElementById('cartCount').textContent = ids.length;
+  applyLangToDom();
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  renderCart();
+}
+
+function openCart(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function setLang(l){
+  lang = l;
+  document.getElementById('btn-hi').classList.toggle('active', l==='hi');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  document.documentElement.lang = l;
+  renderProducts();
+  renderCart();
+  applyLangToDom();
+  if(adminOpen) renderPriceEditGrid();
+}
+
+function applyLangToDom(){
+  document.querySelectorAll('[data-hi]').forEach(el => {
+    el.textContent = lang==='hi' ? el.getAttribute('data-hi') : el.getAttribute('data-en');
+  });
+}
+
+// ---- phone number (shared shop setting via persistent storage) ----
+async function loadPhone(){
+  try{
+    const res = await window.storage.get('shop-phone', true);
+    if(res && res.value){
+      ownerPhone = res.value;
+    } else {
+      ownerPhone = DEFAULT_PHONE;
+      await window.storage.set('shop-phone', DEFAULT_PHONE, true);
+    }
+  }catch(e){
+    ownerPhone = DEFAULT_PHONE;
+  }
+  document.getElementById('phoneInput').value = ownerPhone;
+}
+async function savePhone(){
+  const val = document.getElementById('phoneInput').value.trim();
+  if(!val){ return; }
+  ownerPhone = val;
+  try{
+    await window.storage.set('shop-phone', val, true);
+    alert(lang==='hi' ? 'नंबर सेव हो गया' : 'Number saved');
+  }catch(e){
+    alert(lang==='hi' ? 'सेव नहीं हो पाया, फिर कोशिश करें' : 'Could not save, try again');
+  }
+}
+loadPhone();
+
+function callNow(){
+  if(!ownerPhone){
+    alert(lang==='hi' ? 'पहले दुकान का नंबर सेव करें' : 'Please save the shop number first');
+    return;
+  }
+  window.location.href = 'tel:' + ownerPhone.replace(/\D/g,'');
+}
+
+function genOrderId(){
+  return 'SM' + Date.now().toString(36).toUpperCase().slice(-6);
+}
+
+async function orderOnWhatsApp(){
+  if(!ownerPhone){
+    alert(lang==='hi' ? 'पहले दुकान का नंबर सेव करें' : 'Please save the shop number first');
+    return;
+  }
+  const ids = Object.keys(cart);
+  if(ids.length === 0){
+    alert(lang==='hi' ? 'कार्ट खाली है' : 'Cart is empty');
+    return;
+  }
+  if(!customerLocation){
+    closeCart();
+    alert(lang==='hi'
+      ? 'ऑर्डर भेजने से पहले कृपया "डिलीवरी लोकेशन" सेक्शन में अपनी लोकेशन शेयर करें, ताकि सब्जी सही पते पर पहुँचे।'
+      : 'Please share your location in the "Delivery location" section before ordering, so we can deliver correctly.');
+    document.getElementById('locStatus').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const orderId = genOrderId();
+  const addr = document.getElementById('addrText').value.trim();
+  const mapLink = `https://www.google.com/maps?q=${customerLocation.lat},${customerLocation.lng}`;
+
+  let lines = [`नमस्ते! मुझे यह सब्जी चाहिए (ऑर्डर आईडी: ${orderId}):`];
+  let items = [];
+  let total = 0;
+  ids.forEach(id => {
+    const {qty, product} = cart[id];
+    const up = unitPrice(product.price, qty);
+    const lineTotal = Math.round(up * qty);
+    total += lineTotal;
+    lines.push(`- ${product.hi} (${product.en}): ${qty} किलो — ${fmt(lineTotal)}`);
+    items.push({name_hi: product.hi, name_en: product.en, qty, price: lineTotal});
+  });
+  lines.push(`कुल: ${fmt(total)}`);
+  if(addr) lines.push(`पता / लैंडमार्क: ${addr}`);
+  lines.push(`एक्सेक्ट लोकेशन: ${mapLink}`);
+
+  const orderObj = {
+    id: orderId, items, total, address: addr,
+    location: customerLocation, status: 'placed',
+    createdAt: Date.now(), updatedAt: Date.now()
+  };
+  try{
+    await window.storage.set('order:' + orderId, JSON.stringify(orderObj), true);
+  }catch(e){ /* order still gets sent on WhatsApp even if save fails */ }
+
+  const text = encodeURIComponent(lines.join('\n'));
+  const phone = ownerPhone.replace(/\D/g,'');
+  window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+  closeCart();
+  alert(lang==='hi'
+    ? `आपकी ऑर्डर आईडी: ${orderId}\nइसे सेव कर लें — नीचे "अपना ऑर्डर ट्रैक करें" में इसी आईडी से डिलीवरी स्टेटस देख सकते हैं।`
+    : `Your order ID: ${orderId}\nSave it — you can check delivery status using this ID in "Track your order" below.`);
+  cart = {};
+  renderCart();
+}
+
+// ---- voice message recording ----
+function toggleVoicePanel(){
+  const panel = document.getElementById('voicePanel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+async function toggleRecording(){
+  const btn = document.getElementById('recBtn');
+  if(!mediaRecorder || mediaRecorder.state === 'inactive'){
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      audioChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        audioBlob = new Blob(audioChunks, {type:'audio/webm'});
+        const url = URL.createObjectURL(audioBlob);
+        const player = document.getElementById('recPlayback');
+        player.src = url;
+        player.style.display = 'block';
+        document.getElementById('sendVoiceBtn').style.display = 'inline-flex';
+        document.getElementById('recIndicator').style.display = 'none';
+        stream.getTracks().forEach(t => t.stop());
+      };
+      mediaRecorder.start();
+      document.getElementById('recIndicator').style.display = 'inline-block';
+      btn.innerHTML = '⏹ <span>' + (lang==='hi' ? 'रिकॉर्ड बंद करें' : 'Stop recording') + '</span>';
+    }catch(err){
+      alert(lang==='hi'
+        ? 'माइक्रोफ़ोन एक्सेस नहीं मिला। कृपया ब्राउज़र सेटिंग में इजाज़त दें।'
+        : 'Microphone access not available. Please allow mic permission in your browser.');
+    }
+  } else {
+    mediaRecorder.stop();
+    btn.innerHTML = '⏺ <span>' + (lang==='hi' ? 'रिकॉर्ड शुरू करें' : 'Start recording') + '</span>';
+  }
+}
+
+function sendVoiceOrder(){
+  if(!ownerPhone){
+    alert(lang==='hi' ? 'पहले दुकान का नंबर सेव करें' : 'Please save the shop number first');
+    return;
+  }
+  const phone = ownerPhone.replace(/\D/g,'');
+  const text = encodeURIComponent(lang==='hi'
+    ? 'नमस्ते! मैंने अभी एक वॉइस मैसेज रिकॉर्ड किया है — इसे यहीं अटैच करके भेज रहा/रही हूँ, कृपया सुनकर ऑर्डर तैयार करें।'
+    : "Hi! I just recorded a voice message — attaching it here, please listen and prepare my order.");
+  window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+}
+
+// ---- delivery location capture (GPS + address search, no external map library needed) ----
+function setLocStatus(state, textHi, textEn){
+  const el = document.getElementById('locStatus');
+  el.className = 'loc-status ' + state;
+  el.innerHTML = `<span data-hi="${textHi}" data-en="${textEn}">${lang==='hi' ? textHi : textEn}</span>`;
+}
+
+function showLocOnMap(lat, lng){
+  const frame = document.getElementById('mapFrame');
+  const d = 0.006;
+  frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${lng-d}%2C${lat-d}%2C${lng+d}%2C${lat+d}&marker=${lat}%2C${lng}`;
+  frame.style.display = 'block';
+}
+
+function setCustomerLocation(lat, lng){
+  customerLocation = { lat, lng };
+  setLocStatus('', '✅ लोकेशन मिल गई — डिलीवरी इसी जगह होगी', '✅ Location captured — delivery will be made here');
+  showLocOnMap(lat, lng);
+}
+
+function captureLocation(){
+  if(!navigator.geolocation){
+    setLocStatus('error', '❌ GPS सपोर्ट नहीं है — ऊपर सर्च बॉक्स से अपना इलाका खोजें या नीचे पूरा पता लिखें', '❌ GPS not supported — search your area above or type your full address below');
+    return;
+  }
+  setLocStatus('pending', '📡 GPS से लोकेशन ढूंढी जा रही है...', '📡 Finding your location via GPS...');
+  navigator.geolocation.getCurrentPosition(pos => {
+    setCustomerLocation(pos.coords.latitude, pos.coords.longitude);
+  }, () => {
+    setLocStatus('error', '❌ GPS एक्सेस नहीं मिला — ऊपर सर्च बॉक्स से अपना इलाका खोजें, या नीचे बॉक्स में पूरा पता लिख दें।', '❌ GPS access denied — search your area above instead, or type your full address in the box below.');
+  }, { enableHighAccuracy: true, timeout: 12000 });
+}
+
+async function searchAddress(){
+  const q = document.getElementById('addrSearch').value.trim();
+  if(!q) return;
+  setLocStatus('pending', '🔎 खोजा जा रहा है...', '🔎 Searching...');
+  try{
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
+    const data = await res.json();
+    if(data && data.length > 0){
+      setCustomerLocation(parseFloat(data[0].lat), parseFloat(data[0].lon));
+    } else {
+      setLocStatus('error', '❌ यह जगह नहीं मिली — नीचे बॉक्स में पूरा पता लिख दें', '❌ Place not found — type your full address in the box below instead');
+    }
+  }catch(e){
+    setLocStatus('error', '❌ खोज नहीं हो पाई — नीचे बॉक्स में पूरा पता लिख दें', '❌ Search failed — type your full address in the box below instead');
+  }
+}
+
+// ---- distance / ETA helper ----
+function haversineKm(a, b){
+  const R = 6371;
+  const dLat = (b.lat - a.lat) * Math.PI/180;
+  const dLng = (b.lng - a.lng) * Math.PI/180;
+  const s = Math.sin(dLat/2)**2 + Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1-s));
+}
+
+// ---- order tracking (customer side, with live delivery-partner distance/ETA) ----
+let trackPollTimer, currentTrackOrder;
+
+async function trackOrder(){
+  const raw = document.getElementById('trackInput').value.trim().toUpperCase();
+  const resultEl = document.getElementById('trackResult');
+  if(!raw) return;
+  if(trackPollTimer){ clearInterval(trackPollTimer); trackPollTimer = null; }
+  resultEl.innerHTML = `<div class="track-notfound hi" data-hi="ढूंढ रहे हैं..." data-en="Searching...">ढूंढ रहे हैं...</div>`;
+  try{
+    const res = await window.storage.get('order:' + raw, true);
+    if(!res || !res.value){
+      resultEl.innerHTML = `<div class="track-notfound hi" data-hi="यह ऑर्डर आईडी नहीं मिली, दोबारा जांचें" data-en="Order ID not found, please check again">यह ऑर्डर आईडी नहीं मिली, दोबारा जांचें</div>`;
+      return;
+    }
+    currentTrackOrder = JSON.parse(res.value);
+    renderTrackResult(currentTrackOrder);
+    if(currentTrackOrder.status === 'out_for_delivery'){
+      trackPollTimer = setInterval(() => pollLiveLocation(currentTrackOrder.id), 6000);
+      pollLiveLocation(currentTrackOrder.id);
+    }
+  }catch(e){
+    resultEl.innerHTML = `<div class="track-notfound hi" data-hi="यह ऑर्डर आईडी नहीं मिली, दोबारा जांचें" data-en="Order ID not found, please check again">यह ऑर्डर आईडी नहीं मिली, दोबारा जांचें</div>`;
+  }
+}
+
+function renderTrackResult(order){
+  const resultEl = document.getElementById('trackResult');
+  const curIdx = Math.max(0, STATUS_STEPS.findIndex(s => s.key === order.status));
+  const stepsHtml = STATUS_STEPS.map((s, i) => {
+    const cls = i < curIdx ? 'done' : (i === curIdx ? 'current' : '');
+    return `<div class="step ${cls}">
+      <div class="step-dot">${i < curIdx ? '✓' : i+1}</div>
+      <div class="step-label">${lang==='hi' ? s.hi : s.en}</div>
+    </div>`;
+  }).join('');
+  const itemsList = order.items.map(it => `${lang==='hi' ? it.name_hi : it.name_en} (${it.qty}kg)`).join(', ');
+  let mapHtml = '';
+  if(order.location){
+    const { lat, lng } = order.location;
+    const d = 0.006;
+    mapHtml = `<iframe class="map-frame" style="display:block;" src="https://www.openstreetmap.org/export/embed.html?bbox=${lng-d}%2C${lat-d}%2C${lng+d}%2C${lat+d}&marker=${lat}%2C${lng}"></iframe>`;
+  }
+  resultEl.innerHTML = `
+    <div class="stepper">${stepsHtml}</div>
+    <div class="track-meta">${itemsList} · ${fmt(order.total)}</div>
+    <div class="track-meta">${lang==='hi' ? 'आखिरी अपडेट' : 'Last updated'}: ${new Date(order.updatedAt).toLocaleString(lang==='hi' ? 'hi-IN' : 'en-IN')}</div>
+    <div id="etaBox"></div>
+    ${mapHtml}
+  `;
+}
+
+async function pollLiveLocation(orderId){
+  try{
+    const res = await window.storage.get('live:' + orderId, true);
+    const etaEl = document.getElementById('etaBox');
+    if(!res || !res.value || !etaEl || !currentTrackOrder || !currentTrackOrder.location) return;
+    const live = JSON.parse(res.value);
+    const distKm = haversineKm(live, currentTrackOrder.location);
+    const etaMin = Math.max(2, Math.round((distKm / 20) * 60)); // assume ~20 km/h local delivery speed
+    etaEl.innerHTML = `
+      <div class="eta-box">
+        <span class="em">🛵</span>
+        <div>
+          <b>${distKm < 1 ? Math.round(distKm*1000)+' मी' : distKm.toFixed(1)+' किमी'}</b>
+          <span class="hi" data-hi=" दूर · लगभग " data-en=" away · about "> दूर · लगभग </span>
+          <b>${etaMin} <span data-hi="मिनट में पहुंचेगा" data-en="min away">मिनट में पहुंचेगा</span></b>
+        </div>
+      </div>`;
+    applyLangToDom();
+  }catch(e){ /* delivery partner hasn't started sharing live location yet */ }
+}
+
+// ---- delivery partner live sharing ----
+let dpWatchId = null, dpOrderId = null;
+
+function toggleLiveSharing(){
+  if(dpWatchId){
+    navigator.geolocation.clearWatch(dpWatchId);
+    dpWatchId = null;
+    document.getElementById('dpLiveTag').style.display = 'none';
+    document.getElementById('dpStartBtn').innerHTML = '<span data-hi="लाइव लोकेशन शुरू करें" data-en="Start live location">लाइव लोकेशन शुरू करें</span>';
+    applyLangToDom();
+    return;
+  }
+  const id = document.getElementById('dpOrderId').value.trim().toUpperCase();
+  if(!id){
+    alert(lang==='hi' ? 'पहले ऑर्डर आईडी डालें' : 'Enter the order ID first');
+    return;
+  }
+  if(!navigator.geolocation){
+    alert(lang==='hi' ? 'यह डिवाइस GPS सपोर्ट नहीं करता' : 'This device does not support GPS');
+    return;
+  }
+  dpOrderId = id;
+  dpWatchId = navigator.geolocation.watchPosition(async pos => {
+    try{
+      await window.storage.set('live:' + dpOrderId, JSON.stringify({
+        lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now()
+      }), true);
+    }catch(e){}
+  }, () => {
+    alert(lang==='hi' ? 'लोकेशन एक्सेस नहीं मिला। ब्राउज़र सेटिंग में इजाज़त दें।' : 'Location access denied. Please allow it in browser settings.');
+  }, { enableHighAccuracy: true, maximumAge: 4000 });
+  document.getElementById('dpLiveTag').style.display = 'flex';
+  document.getElementById('dpStartBtn').innerHTML = '<span data-hi="लाइव शेयरिंग बंद करें" data-en="Stop live sharing">लाइव शेयरिंग बंद करें</span>';
+  applyLangToDom();
+}
+
+// ---- admin panel (shop owner: view + update all orders) ----
+let adminOpen = false;
+function toggleAdmin(){
+  adminOpen = !adminOpen;
+  document.getElementById('adminPanel').classList.toggle('open', adminOpen);
+  if(adminOpen){
+    renderPriceEditGrid();
+    loadAdminOrders();
+  }
+}
+
+async function loadAdminOrders(){
+  const container = document.getElementById('adminOrders');
+  container.innerHTML = `<div class="track-notfound">${lang==='hi' ? 'लोड हो रहा है...' : 'Loading...'}</div>`;
+  try{
+    const list = await window.storage.list('order:', true);
+    if(!list || !list.keys || list.keys.length === 0){
+      container.innerHTML = `<div class="track-notfound hi" data-hi="अभी तक कोई ऑर्डर नहीं आया" data-en="No orders yet">अभी तक कोई ऑर्डर नहीं आया</div>`;
+      return;
+    }
+    const orders = [];
+    for(const key of list.keys){
+      try{
+        const res = await window.storage.get(key, true);
+        if(res && res.value) orders.push(JSON.parse(res.value));
+      }catch(e){}
+    }
+    orders.sort((a,b) => b.createdAt - a.createdAt);
+    container.innerHTML = orders.map(o => {
+      const itemsList = o.items.map(it => `${it.name_hi} (${it.qty}kg)`).join(', ');
+      const mapLink = o.location ? `https://www.google.com/maps?q=${o.location.lat},${o.location.lng}` : '';
+      return `
+      <div class="order-card">
+        <div>
+          <div class="oid">${o.id}</div>
+          <div class="osub">${itemsList} · ${fmt(o.total)}</div>
+          <div class="osub">${o.address || ''} ${mapLink ? `<a class="maplink" href="${mapLink}" target="_blank">मैप देखें</a>` : ''}</div>
+        </div>
+        <select class="status-select" onchange="updateOrderStatus('${o.id}', this.value)">
+          ${STATUS_STEPS.map(s => `<option value="${s.key}" ${s.key === o.status ? 'selected' : ''}>${s.hi}</option>`).join('')}
+        </select>
+      </div>`;
+    }).join('');
+  }catch(e){
+    container.innerHTML = `<div class="track-notfound">${lang==='hi' ? 'लोड नहीं हो पाया' : 'Could not load'}</div>`;
+  }
+}
+
+async function updateOrderStatus(id, status){
+  try{
+    const res = await window.storage.get('order:' + id, true);
+    if(!res || !res.value) return;
+    const order = JSON.parse(res.value);
+    order.status = status;
+    order.updatedAt = Date.now();
+    await window.storage.set('order:' + id, JSON.stringify(order), true);
+  }catch(e){
+    alert(lang==='hi' ? 'अपडेट नहीं हो पाया, फिर कोशिश करें' : 'Could not update, please try again');
+  }
+}
+
+// ---- vegetable rates + custom products (shared, editable by shop owner) ----
+async function loadProductPrices(){
+  try{
+    const res = await window.storage.get('custom-products', true);
+    if(res && res.value) customProducts = JSON.parse(res.value);
+  }catch(e){ /* none added yet */ }
+  try{
+    const res2 = await window.storage.get('deleted-products', true);
+    if(res2 && res2.value) deletedIds = JSON.parse(res2.value);
+  }catch(e){ /* none deleted yet */ }
+  rebuildProducts();
+  try{
+    const res3 = await window.storage.get('product-prices', true);
+    if(res3 && res3.value){
+      const saved = JSON.parse(res3.value);
+      products.forEach(p => {
+        if(saved[p.id] != null) p.price = saved[p.id];
+      });
+    }
+  }catch(e){ /* no custom prices saved yet, use defaults */ }
+}
+
+async function addProduct(){
+  const icon = document.getElementById('newVegIcon').value.trim() || '🥗';
+  const hi = document.getElementById('newVegHi').value.trim();
+  const en = document.getElementById('newVegEn').value.trim();
+  const price = parseFloat(document.getElementById('newVegPrice').value);
+  if(!hi || !en || !price || price <= 0){
+    alert(lang==='hi' ? 'कृपया नाम (हिंदी + English) और सही भाव भरें' : 'Please fill both names and a valid rate');
+    return;
+  }
+  const id = 'custom_' + hi.replace(/\s+/g,'_') + '_' + Date.now().toString(36);
+  const newItem = { id, hi, en, icon, price };
+  customProducts.push(newItem);
+  try{
+    await window.storage.set('custom-products', JSON.stringify(customProducts), true);
+  }catch(e){
+    alert(lang==='hi' ? 'सेव नहीं हो पाया, फिर कोशिश करें' : 'Could not save, try again');
+    customProducts.pop();
+    return;
+  }
+  document.getElementById('newVegHi').value = '';
+  document.getElementById('newVegEn').value = '';
+  document.getElementById('newVegPrice').value = '';
+  document.getElementById('newVegIcon').value = '🥗';
+  rebuildProducts();
+  renderProducts();
+  renderPriceEditGrid();
+}
+
+async function deleteProduct(id){
+  if(!confirm(lang==='hi' ? 'क्या इस आइटम को हटाना है?' : 'Remove this item?')) return;
+  deletedIds.push(id);
+  try{
+    await window.storage.set('deleted-products', JSON.stringify(deletedIds), true);
+  }catch(e){
+    alert(lang==='hi' ? 'हट नहीं पाया, फिर कोशिश करें' : 'Could not remove, try again');
+    deletedIds.pop();
+    return;
+  }
+  delete cart[id];
+  rebuildProducts();
+  renderProducts();
+  renderPriceEditGrid();
+  renderCart();
+}
+
+async function savePrice(id){
+  const input = document.getElementById('price-input-' + id);
+  const val = parseFloat(input.value);
+  if(!val || val <= 0){
+    alert(lang==='hi' ? 'सही भाव डालें' : 'Enter a valid rate');
+    return;
+  }
+  const p = products.find(x => x.id === id);
+  p.price = val;
+  try{
+    const res = await window.storage.get('product-prices', true).catch(() => null);
+    const saved = (res && res.value) ? JSON.parse(res.value) : {};
+    saved[id] = val;
+    await window.storage.set('product-prices', JSON.stringify(saved), true);
+  }catch(e){
+    alert(lang==='hi' ? 'भाव सेव नहीं हो पाया, फिर कोशिश करें' : 'Could not save rate, try again');
+    return;
+  }
+  const tag = document.getElementById('price-saved-' + id);
+  if(tag){ tag.style.display = 'inline'; setTimeout(() => tag.style.display = 'none', 1500); }
+  renderProducts();
+  renderCart();
+}
+
+function renderPriceEditGrid(){
+  const grid = document.getElementById('priceEditGrid');
+  if(!grid) return;
+  grid.innerHTML = products.map(p => `
+    <div class="price-edit-card">
+      <div class="price-edit-top">
+        <div class="veg-icon">${p.icon}</div>
+        <div>
+          <div class="veg-name-hi">${lang==='hi' ? p.hi : p.en}</div>
+          <div class="veg-name-en">${lang==='hi' ? p.en : p.hi}</div>
+        </div>
+      </div>
+      <div class="price-edit-row">
+        <input id="price-input-${p.id}" type="number" step="1" min="1" value="${p.price}">
+        <button onclick="savePrice('${p.id}')"><span data-hi="सेव" data-en="Save">सेव</span></button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="price-saved-tag" id="price-saved-${p.id}" data-hi="✅ अपडेट हो गया" data-en="✅ Updated">✅ अपडेट हो गया</span>
+        <button class="del-btn" onclick="deleteProduct('${p.id}')"><span data-hi="हटाएं" data-en="Remove">हटाएं</span></button>
+      </div>
+    </div>
+  `).join('');
+  applyLangToDom();
+}
+
+async function initApp(){
+  await loadProductPrices();
+  renderProducts();
+  renderCart();
+  initPinMap();
+}
+initApp();
+</script>
+</body>
+</html>
